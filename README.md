@@ -29,6 +29,6 @@ cmake --build build --target up
 curl http://localhost:8080   # Reach OK
 ```
 
-Other targets: `check`, `down`, `ps`, `logs`, `psql`.
+Other targets: `check`, `down`, `restart`, `restart-api`, `restart-caddy`, `ps`, `logs`, `psql`.
 
 Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
