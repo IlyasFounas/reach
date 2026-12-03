@@ -24,6 +24,13 @@ services:
       - caddy_config:/config
     networks:
       - reach_nw
+  
+  fastapi:
+    build: ./backend
+    container_name: fastapi
+    networks:
+        - reach_nw
+    
 
 volumes:
   postgresql:
