@@ -1,0 +1,35 @@
+services:
+  postgresql:
+    image: postgres:17
+    container_name: postgresql
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes: 
+      - postgresql:/var/lib/postgresql/data
+    networks:
+      - reach_nw
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - reach_nw
+
+volumes:
+  postgresql:
+  caddy_data:
+  caddy_config:
+
+networks:
+  reach_nw:
+    driver: bridge
