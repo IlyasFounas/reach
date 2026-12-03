@@ -3,6 +3,9 @@ from typing import Annotated
 from fastapi import APIRouter, Query
 
 from app.schemas import ActivityList
+
+from app.client import overpass
+
 # from app.services.activities import ActivityService
 
 router = APIRouter(prefix="/activities", tags=["activities"])
@@ -15,4 +18,8 @@ def list_activities(
     # service: Annotated[ActivityService, Depends()],
     radius: Annotated[int, Query(ge=100, le=50000)] = 2000,
 ) -> ActivityList:
-    return ActivityList(count=0, activities=[])
+    try:
+        activities = overpass.GetActivities(lat, lon, radius)
+    except httpx.HTTPError:
+        raise HTTPException(status_code=504, detail="Overpass does not respond")
+    return ActivityList(count=0, activities=activities)
