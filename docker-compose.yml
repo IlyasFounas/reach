@@ -30,7 +30,15 @@ services:
     container_name: fastapi
     networks:
         - reach_nw
-    
+
+  frontend:
+    build:
+      context: ./frontend
+      target: prod
+    container_name: frontend
+    networks:
+      - reach_nw
+
 
 volumes:
   postgresql:

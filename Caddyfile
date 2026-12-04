@@ -1,3 +1,11 @@
 :80 {
-	reverse_proxy fastapi:80
+	# API : /api/activities -> fastapi:80/activities
+	handle_path /api/* {
+		reverse_proxy fastapi:80
+	}
+
+	# Tout le reste -> front (Vite en dev, fichiers statiques en prod)
+	handle {
+		reverse_proxy frontend:3000
+	}
 }
