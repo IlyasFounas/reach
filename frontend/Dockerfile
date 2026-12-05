@@ -13,4 +13,4 @@ RUN npm run build
 # --- Prod : Caddy sert les fichiers statiques (SPA)
 FROM caddy:2-alpine AS prod
 COPY --from=build /app/dist /srv
-RUN printf ':3000 {\n\troot * /srv\n\ttry_files {path} /index.html\n\tfile_server\n}\n' > /etc/caddy/Caddyfile
+COPY Caddyfile /etc/caddy/Caddyfile
