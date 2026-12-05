@@ -1,6 +1,8 @@
+import httpx
+
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
 
 from app.schemas import ActivityList
 
@@ -22,4 +24,4 @@ def list_activities(
         activities = overpass.GetActivities(lat, lon, radius)
     except httpx.HTTPError:
         raise HTTPException(status_code=504, detail="Overpass does not respond")
-    return ActivityList(count=0, activities=activities)
+    return ActivityList(count=len(activities), activities=activities)
