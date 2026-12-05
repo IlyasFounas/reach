@@ -1,10 +1,23 @@
 :80 {
+	encode zstd gzip
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		# Cross-origin requests (OSM tiles, Google Maps) only get the origin, never the URL with the position
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=(self), camera=(), microphone=(), payment=()"
+	}
+
 	# API : /api/activities -> fastapi:80/activities
 	handle_path /api/* {
+		header Cache-Control "no-store"
 		reverse_proxy fastapi:80
 	}
 
-	# Tout le reste -> front (Vite en dev, fichiers statiques en prod)
+	# Everything else -> front (Vite in dev, static files in prod)
 	handle {
 		reverse_proxy frontend:3000
 	}

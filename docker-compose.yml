@@ -28,6 +28,8 @@ services:
   fastapi:
     build: ./backend
     container_name: fastapi
+    environment:
+      API_TOKEN: ${API_TOKEN:?API_TOKEN manquant dans .env}
     networks:
         - reach_nw
 
